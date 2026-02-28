@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИКТИБ Hub · ЮФУ</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Подключаем CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-wrapper">
+    <!-- шапка -->
+    <div class="navbar">
+        <div class="logo-area" id="logoHome">
+            <div class="logo-icon">И</div>
+            <div class="logo-text">ИКТИБ Hub <span>· ЮФУ</span></div>
+        </div>
+        <div class="nav-links">
+            <a class="nav-item active" data-page="home"><i class="fa-solid fa-house"></i> Главная</a>
+            <a class="nav-item" data-page="people"><i class="fa-regular fa-compass"></i> Люди</a>
+            <a class="nav-item" data-page="vacancies"><i class="fa-solid fa-briefcase"></i> Вакансии</a>
+            <a class="nav-item" data-page="projects"><i class="fa-regular fa-folder"></i> Проекты</a>
+        </div>
+        <div class="auth-button" id="loginBtn">
+            <i class="fa-regular fa-user"></i> Вход
+        </div>
+    </div>
+
+    <!-- главный контент -->
+    <div id="dynamicContent"></div>
+</div>
+
+<!-- Модальное окно входа/регистрации -->
+<div class="modal-overlay" id="authModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2 id="modalTitle">Вход</h2>
+            <button class="modal-close" id="closeModalBtn"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <!-- Форма входа -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label><i class="fa-regular fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" placeholder="ivan@sfedu.ru" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-lock"></i> Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox"> Запомнить меня
+                    </label>
+                    <a href="#" class="forgot-link">Забыли пароль?</a>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label><i class="fa-regular fa-user"></i> Имя и фамилия</label>
+                    <input type="text" id="registerName" placeholder="Петров Илья" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-regular fa-envelope"></i> Email</label>
+                    <input type="email" id="registerEmail" placeholder="ivan@sfedu.ru" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label><i class="fa-solid fa-graduation-cap"></i> Группа</label>
+                        <input type="text" id="registerGroup" placeholder="ИСИТ-31">
+                    </div>
+                    <div class="form-group half">
+                        <label><i class="fa-regular fa-calendar"></i> Курс</label>
+                        <select id="registerCourse">
+                            <option>1 курс</option>
+                            <option>2 курс</option>
+                            <option>3 курс</option>
+                            <option>4 курс</option>
+                            <option>Магистратура</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-lock"></i> Пароль</label>
+                    <input type="password" id="registerPassword" placeholder="минимум 8 символов" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-lock"></i> Подтверждение пароля</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="повторите пароль" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" required> Согласен с <a href="#">условиями</a>
+                    </label>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <p id="toggleAuthText">Нет аккаунта? <a href="#" id="toggleAuthLink">Зарегистрироваться</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно добавления события -->
+<div class="modal-overlay" id="eventModal">
+    <div class="modal-container" style="max-width: 450px;">
+        <div class="modal-header">
+            <h2>Добавить событие</h2>
+            <button class="modal-close" id="closeEventModalBtn"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="eventForm">
+                <div class="form-group">
+                    <label><i class="fa-regular fa-calendar"></i> Дата</label>
+                    <input type="text" id="eventDate" readonly style="background: #f0f0f0;">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-regular fa-circle-check"></i> Название события <span style="color: #FF8585;">*</span></label>
+                    <input type="text" id="eventTitle" placeholder="Лекция, встреча, дедлайн..." required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-regular fa-clock"></i> Время</label>
+                    <input type="text" id="eventTime" placeholder="13:30">
+                    <small style="color: #5C677D; display: block; margin-top: 4px;">Формат: ЧЧ:ММ (от 00:00 до 23:59)</small>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-regular fa-location-dot"></i> Место</label>
+                    <input type="text" id="eventLocation" placeholder="ауд. 301 / online">
+                </div>
+                <button type="submit" class="auth-btn">Добавить событие</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно просмотра события -->
+<div class="modal-overlay" id="eventViewModal">
+    <div class="modal-container" style="max-width: 450px;">
+        <div class="modal-header">
+            <h2><i class="fa-regular fa-calendar-check"></i> Событие</h2>
+            <button class="modal-close" id="closeEventViewModalBtn"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="eventViewContent">
+            <!-- Контент будет загружаться динамически -->
+        </div>
+        <div class="modal-footer" style="display: flex; gap: 12px; justify-content: flex-end;">
+            <button class="auth-btn" id="editEventBtn" style="background: #5C677D; width: auto; padding: 10px 20px;">
+                <i class="fa-regular fa-pen-to-square"></i> Редактировать
+            </button>
+            <button class="auth-btn" id="deleteEventBtn" style="background: #FF8585; width: auto; padding: 10px 20px;">
+                <i class="fa-regular fa-trash-can"></i> Удалить
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно комментариев -->
+<div class="modal-overlay" id="commentsModal">
+    <div class="modal-container" style="max-width: 600px;">
+        <div class="modal-header">
+            <h2><i class="fa-regular fa-comments"></i> Комментарии</h2>
+            <button class="modal-close" id="closeCommentsModalBtn"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <div class="modal-body" style="max-height: 400px; overflow-y: auto;" id="commentsContainer">
+            <!-- Комментарии будут загружаться сюда -->
+            <div class="comments-list" id="commentsList"></div>
+        </div>
+        <div class="modal-footer" style="border-top: 1px solid #5C677D; padding-top: 16px;">
+            <form id="commentForm" style="display: flex; gap: 12px;">
+                <input type="text" id="commentInput" placeholder="Напишите комментарий..." 
+                       style="flex: 1; padding: 12px; border: 1px solid #5C677D; border-radius: 30px; outline: none;">
+                <button type="submit" class="auth-btn" style="width: auto; padding: 12px 24px;">
+                    <i class="fa-regular fa-paper-plane"></i> Отправить
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно подтверждения удаления -->
+<div class="modal-overlay" id="confirmModal">
+    <div class="modal-container" style="max-width: 400px;">
+        <div class="modal-header">
+            <h2><i class="fa-regular fa-circle-question"></i> Подтверждение</h2>
+            <button class="modal-close" id="closeConfirmModalBtn"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <div class="modal-body" style="text-align: center; padding: 30px 28px;">
+            <div style="font-size: 48px; color: #FF8585; margin-bottom: 16px;">
+                <i class="fa-regular fa-trash-can"></i>
+            </div>
+            <h3 style="color: #001233; margin-bottom: 12px;">Удалить комментарий?</h3>
+            <p style="color: #5C677D; margin-bottom: 24px;">Это действие нельзя будет отменить.</p>
+            <div style="display: flex; gap: 12px; justify-content: center;">
+                <button class="auth-btn" id="confirmDeleteBtn" style="background: #FF8585; width: auto; padding: 12px 30px;">
+                    <i class="fa-regular fa-trash-can"></i> Удалить
+                </button>
+                <button class="auth-btn" id="cancelDeleteBtn" style="background: #5C677D; width: auto; padding: 12px 30px;">
+                    <i class="fa-regular fa-xmark"></i> Отмена
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Подключаем JavaScript модули -->
+<script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/posts.js"></script>
+<script src="js/comments.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/people.js"></script>
+<script src="js/renderers.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
